@@ -892,16 +892,52 @@ main {
 @media (max-width: 900px) {
   .manifesto-wrap {
     grid-template-columns: 1fr;
-    gap: var(--sp-300);
+    gap: var(--sp-200);
   }
   .stats-stack {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-75);
   }
 }
 
-@media (max-width: 600px) {
-  .stats-stack {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .scene-arrival .frame,
+  .scene-manifesto .frame,
+  .scene-anatomy .frame {
+    padding-top: 76px;
+    padding-bottom: calc(74px + var(--safe-bottom));
+  }
+  .hero-copy {
+    gap: var(--sp-200);
+  }
+  .tagline-reveal .heading-2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .stat-card {
+    padding: var(--sp-100);
+    gap: 2px;
+  }
+  .stat-card .heading-3 {
+    font-size: 22px;
+    line-height: 26px;
+  }
+  .stat-card .title-3 {
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .stat-card p {
+    display: none;
+  }
+  .flavor-chip {
+    padding: var(--sp-50) var(--sp-100);
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .splash-btn {
+    padding: var(--sp-50) var(--sp-100);
+    min-height: 34px;
+    font-size: 13px;
   }
 }
 
@@ -1421,8 +1457,8 @@ main {
 
 /* Сцена 6: Конструктор заказа и Контакты */
 .scene-order > .frame {
-  background: rgba(8, 12, 24, 0.72);
-  backdrop-filter: blur(18px);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .order-grid {

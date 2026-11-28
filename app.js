@@ -190,7 +190,12 @@ function applyFlavorUI(flavorId, { burst = true, manual = false } = {}) {
 
   document.querySelectorAll('[data-flavor-select]').forEach((btn) => {
     const active = btn.getAttribute('data-flavor-select') === flavorId;
-    if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(active));
+    if (btn.hasAttribute('aria-pressed')) {
+      btn.setAttribute('aria-pressed', String(active));
+      if (active && manual && btn.closest('.chameleon-dock')) {
+        btn.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+      }
+    }
     if (btn.hasAttribute('aria-selected')) btn.setAttribute('aria-selected', String(active));
   });
 
@@ -288,18 +293,6 @@ reel.scene('anatomy', ({ enter, main }) => {
     .fromTo(act, { posX: -0.8, posY: 0, spin: 2.3, scale: 1.14 }, { posX: -1.1, posY: 0.05, spin: 4.5, scale: 1.08 }, 0);
 });
 
-reel.scene('order', ({ enter, main }) => {
-  enter.fromTo(
-    rig,
-    pose({ x: -1.6, y: 0.35, z: 6.4, lookX: 0.85 }),
-    pose({ x: 0, y: 0.15, z: 9.8, lookX: 0, fov: 30 }),
-    0,
-  );
-  main
-    .fromTo(rig, pose({ x: 0, y: 0.15, z: 9.8, lookX: 0, fov: 30 }), pose({ x: 0.4, y: 0.2, z: 8.6, lookX: 0, fov: 29 }), 0)
-    .fromTo(act, { posX: -1.1, posY: 0.05, spin: 4.5, scale: 1.08 }, { posX: 0, posY: 0.25, spin: 5.6, scale: 0.92 }, 0);
-});
-
 typeFx.defaults({ font: 'inherit', weight: 'inherit' });
 [
   { el: document.querySelector('#odo-positions'), val: 9 },
@@ -331,7 +324,7 @@ let lastAutoFlavor = 'blueberry';
 reel.onFrame((f) => {
   const sceneName = f.scene?.name || 'arrival';
 
-  const isOpaqueFlow = sceneName === 'showcase' || sceneName === 'workflow';
+  const isOpaqueFlow = sceneName === 'showcase' || sceneName === 'workflow' || sceneName === 'order';
   stage.enabled = !isOpaqueFlow;
   if (stage.enabled) {
     stage.render(f.time, { force: true });
