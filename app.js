@@ -265,15 +265,15 @@ reel.scene('arrival', ({ main }) => {
     .fromTo(act, { posX: 1.15, posY: 0.05, spin: -0.4, scale: 1 }, { posX: 0.95, posY: 0.1, spin: 0.8, scale: 1.08 }, 0);
 });
 
-reel.scene('manifesto', ({ enter, main, frame, q }) => {
-  enter
-    .fromTo(frame, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'power2.inOut' }, 0)
-    .fromTo(rig, pose({ x: 0.1, y: 0.1, z: 7.4, lookX: -0.45 }), pose({ x: -1.4, y: 0.4, z: 6.2, lookX: 0.2, fov: 25 }), 0);
+reel.scene('manifesto', ({ enter, main, q }) => {
+  enter.fromTo(rig, pose({ x: 0.1, y: 0.1, z: 7.4, lookX: -0.45 }), pose({ x: -1.4, y: 0.4, z: 6.2, lookX: 0.2, fov: 25 }), 0);
 
   main
     .fromTo(rig, pose({ x: -1.4, y: 0.4, z: 6.2, lookX: 0.2, fov: 25 }), pose({ x: 1.1, y: -0.2, z: 5.8, lookX: 0.3, fov: 24 }), 0)
-    .fromTo(act, { posX: 0.95, posY: 0.1, spin: 0.8, scale: 1.08 }, { posX: -0.8, posY: 0, spin: 2.3, scale: 1.14 }, 0)
-    .from(q('.stat-card'), { opacity: 0, y: 24, stagger: 0.12, duration: 0.28, ease: 'power2.out' }, 0.15);
+    .fromTo(act, { posX: 0.95, posY: 0.1, spin: 0.8, scale: 1.08 }, { posX: -0.8, posY: 0, spin: 2.3, scale: 1.14 }, 0);
+  if (window.innerWidth > 820) {
+    main.from(q('.stat-card'), { opacity: 0, y: 24, stagger: 0.12, duration: 0.28, ease: 'power2.out' }, 0.15);
+  }
 });
 
 reel.scene('anatomy', ({ enter, main }) => {
@@ -311,7 +311,7 @@ if (taglineEl) {
   const words = taglineEl.textContent.trim().split(/\s+/);
   taglineEl.innerHTML = words.map((w) => `<span class="tagline-word">${w}</span>`).join(' ');
   taglineWords = [...taglineEl.querySelectorAll('.tagline-word')];
-  if (reducedMotion) {
+  if (reducedMotion || window.innerWidth <= 820) {
     taglineWords.forEach((w) => w.classList.add('is-lit'));
   }
 }
@@ -339,7 +339,7 @@ reel.onFrame((f) => {
     a.setAttribute('aria-current', href === sceneName ? 'true' : 'false');
   });
 
-  if (!reducedMotion && taglineWords.length && sceneName === 'manifesto') {
+  if (!reducedMotion && window.innerWidth > 820 && taglineWords.length && sceneName === 'manifesto') {
     const p = Math.min(1, Math.max(0, (f.sceneProgress - 0.05) / 0.72));
     const litCount = Math.floor(p * taglineWords.length);
     taglineWords.forEach((w, idx) => {

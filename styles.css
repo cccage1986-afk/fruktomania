@@ -747,7 +747,7 @@ main {
 
 /* Сцена 1: Hero */
 .scene-arrival {
-  --length: 230;
+  --length: 145;
 }
 
 .hero-grid {
@@ -838,8 +838,7 @@ main {
 
 /* Сцена 2: Tagline Reveal (B11) */
 .scene-manifesto {
-  --cut: 85;
-  --length: 250;
+  --length: 145;
 }
 
 .scene-manifesto .frame {
@@ -943,7 +942,7 @@ main {
 
 /* Сцена 3: Интерактивный 3D-разбор 5 хитов */
 .scene-anatomy {
-  --length: 300;
+  --length: 170;
 }
 
 .anatomy-layout {
@@ -1739,6 +1738,57 @@ dialog.modal::backdrop {
 .reveal-block.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Отключаем гашение уходящих сцен и пустые ямы на мобильных/планшетных экранах */
+.reel-ready:not(.reduced-motion) [data-scene][data-phase="after"] > .frame,
+.reel-ready:not(.reduced-motion) [data-scene][data-cut][data-phase="before"] > .frame {
+  opacity: 1 !important;
+}
+
+@media (max-width: 820px) {
+  [data-scene],
+  .reel-ready:not(.reduced-motion) [data-scene] {
+    min-height: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  [data-scene] > .frame,
+  .reel-ready:not(.reduced-motion) [data-scene] > .frame {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .scene-arrival > .frame {
+    padding-top: 84px;
+    padding-bottom: 36px;
+    min-height: 78svh !important;
+    justify-content: flex-end;
+  }
+
+  .scene-manifesto > .frame,
+  .scene-anatomy > .frame,
+  [data-scene][data-flow] > .frame {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .section-header {
+    margin-bottom: 20px;
+  }
+
+  .benefits-grid,
+  .steps-grid {
+    margin-bottom: 32px;
+  }
+
+  .stat-card,
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ---------- Reduced motion ---------- */
