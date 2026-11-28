@@ -1726,18 +1726,10 @@ dialog.modal::backdrop {
   opacity: 1;
 }
 
-/* Scroll reveals для flow-секций */
+/* Блоки контента всегда видимы без задержек на длинных секциях */
 .reveal-block {
-  opacity: 0;
-  transform: translateY(32px);
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out);
-}
-
-.reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Отключаем гашение уходящих сцен и пустые ямы на мобильных/планшетных экранах */

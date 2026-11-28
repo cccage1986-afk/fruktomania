@@ -1,6 +1,5 @@
 /* app.js — оркестрация «Фруктомания: Сочный 3D-хамелеон» */
 import { createReel } from './kit/reel.js';
-import { createGrade, applyLook } from './kit/grade.js';
 import { typeFx } from './kit/type-fx.js';
 import { initFruitStage, FLAVORS } from './scene3d.js';
 
@@ -15,8 +14,8 @@ const SHOWCASE_ITEMS = [
     title: 'Голубика Blue Berry (крупный калибр)',
     meta: 'Прозрачный перфорированный бокс · С сизым пруиновым налётом',
     desc: 'Хрустящая, сладкая ягода отборного размера без мягких плодов и помятостей.',
-    renderPhoto: './assets/renders/render-blueberry.png',
-    livePhoto: './assets/photos/clean/blueberry-jumbo.jpg',
+    renderPhoto: './assets/renders/render-blueberry.webp',
+    livePhoto: './assets/photos/clean/blueberry-jumbo.webp',
     sweetness: 88,
     alt: 'Крупная свежая голубика Blue Berry',
   },
@@ -28,8 +27,8 @@ const SHOWCASE_ITEMS = [
     title: 'Клубника Хуаюй в индивидуальных сотах',
     meta: 'Ручная укладка · Каждая ягода в мягкой ячейке',
     desc: 'Крупная спелая ягода с медовым ароматом. Защищена от трения при транспортировке.',
-    renderPhoto: './assets/renders/render-strawberry.png',
-    livePhoto: './assets/photos/clean/strawberry-huayu.jpg',
+    renderPhoto: './assets/renders/render-strawberry.webp',
+    livePhoto: './assets/photos/clean/strawberry-huayu.webp',
     sweetness: 95,
     alt: 'Отборная крупная клубника Хуаюй в индивидуальных зелёных сотах',
   },
@@ -41,8 +40,8 @@ const SHOWCASE_ITEMS = [
     title: 'Малина Driscoll’s (оригинальные лотки 125 г)',
     meta: 'Происхождение: провинция Юньнань · Короб микс/моно',
     desc: 'Эталонная сухая ягода плотной структуры — идеально для подарков и декора десертов.',
-    renderPhoto: './assets/renders/render-raspberry.png',
-    livePhoto: './assets/photos/clean/raspberry-driscolls.jpg',
+    renderPhoto: './assets/renders/render-raspberry.webp',
+    livePhoto: './assets/photos/clean/raspberry-driscolls.webp',
     sweetness: 90,
     alt: 'Свежая малина Driscoll’s по 125 г в заводской упаковке',
   },
@@ -54,8 +53,8 @@ const SHOWCASE_ITEMS = [
     title: 'Королевский гранат Hermes Pomegranate',
     meta: 'Отборный калибр · Чёрная сетка и фирменная лента',
     desc: 'Крупные тяжёлые плоды с рубиновыми зёрнами, высоким соком и тонкой перегородкой.',
-    renderPhoto: './assets/renders/render-pomegranate.png',
-    livePhoto: './assets/photos/clean/pomegranate-hermes.jpg',
+    renderPhoto: './assets/renders/render-pomegranate.webp',
+    livePhoto: './assets/photos/clean/pomegranate-hermes.webp',
     sweetness: 86,
     alt: 'Крупные красные гранаты Hermes Pomegranate в чёрной защитной сетке',
   },
@@ -67,8 +66,8 @@ const SHOWCASE_ITEMS = [
     title: 'Медовые мандарины в сетках и боксах',
     meta: 'Тонкая кожура · С зелёным листом и защитой плодов',
     desc: 'Ароматные сладкие мандарины без косточек — в подарочных термобоксах и на вес.',
-    renderPhoto: './assets/renders/render-mandarin.png',
-    livePhoto: './assets/photos/clean/mandarins-sweet.jpg',
+    renderPhoto: './assets/renders/render-mandarin.webp',
+    livePhoto: './assets/photos/clean/mandarins-sweet.webp',
     sweetness: 93,
     alt: 'Свежие оранжевые мандарины в термобоксах и сетках',
   },
@@ -80,8 +79,8 @@ const SHOWCASE_ITEMS = [
     title: 'Свежий лайм на ветке',
     meta: 'Отборный калибр · Яркий эфирный аромат кожуры',
     desc: 'Сочный зелёный лайм прямого завоза со свежими листьями — для напитков, чая и кухни.',
-    renderPhoto: './assets/renders/render-lime.png',
-    livePhoto: './assets/photos/clean/lime-only.jpg',
+    renderPhoto: './assets/renders/render-lime.webp',
+    livePhoto: './assets/photos/clean/lime-only.webp',
     sweetness: 78,
     alt: 'Свежий зелёный лайм на ветке с листьями в упаковке',
   },
@@ -93,8 +92,8 @@ const SHOWCASE_ITEMS = [
     title: 'Королевское манго Jin Huang',
     meta: 'Крупный плод · В мягкой жёлтой защитной сетке',
     desc: 'Спелое золотистое манго сорта Jin Huang с нежной кремовой мякотью без волокон.',
-    renderPhoto: './assets/renders/render-mango.png',
-    livePhoto: './assets/photos/clean/mango-only.jpg',
+    renderPhoto: './assets/renders/render-mango.webp',
+    livePhoto: './assets/photos/clean/mango-only.webp',
     sweetness: 96,
     alt: 'Крупное золотистое манго Jin Huang в защитной сетке',
   },
@@ -106,8 +105,8 @@ const SHOWCASE_ITEMS = [
     title: 'Отборная крупная чёрная смородина',
     meta: 'Контроль свежести · Глянцевая кожица и яркий аромат',
     desc: 'Крупные плотные ягоды чёрной смородины с насыщенным кисло-сладким вкусом и блестящей кожицей.',
-    renderPhoto: './assets/renders/render-blackcurrant.png',
-    livePhoto: './assets/photos/clean/black-grape-exotic.jpg',
+    renderPhoto: './assets/renders/render-blackcurrant.webp',
+    livePhoto: './assets/photos/clean/black-grape-exotic.webp',
     sweetness: 82,
     alt: 'Крупная отборная чёрная смородина в перфорированном белом ящике',
   },
@@ -119,8 +118,8 @@ const SHOWCASE_ITEMS = [
     title: 'Виноград Чёрный сапфир (Дамские пальчики)',
     meta: 'Без косточек · Удлинённая ягода в термобоксе',
     desc: 'Знаменитый хрустящий сорт Sweet Sapphire с плотной мякотью, медовой сладостью и тонкой кожицей.',
-    renderPhoto: './assets/renders/render-sapphire-grape.png',
-    livePhoto: './assets/photos/clean/grape-sapphire.jpg',
+    renderPhoto: './assets/renders/render-sapphire-grape.webp',
+    livePhoto: './assets/photos/clean/grape-sapphire.webp',
     sweetness: 94,
     alt: 'Удлинённый чёрный бессемянный виноград Чёрный сапфир в термобоксе',
   },
@@ -135,24 +134,6 @@ const lenis = !reducedMotion && LenisCtor ? new LenisCtor({ autoRaf: false, lerp
 const reel = createReel({ lenis, reducedMotion });
 const stageCtrl = initFruitStage(document.querySelector('#stage'));
 const { stage, act, rig } = stageCtrl;
-
-const grade = createGrade({
-  clock: reel,
-  targets: '.fruit-photo-btn img',
-  spec: {
-    palette: ['#081c42', '#29b6ff', '#ff3b5c', '#ffffff'],
-    ground: '#081c42',
-    ink: '#ffffff',
-  },
-});
-applyLook(grade.look, {
-  contrast: 1.06,
-  saturation: 1.1,
-  temperature: 0.03,
-  highlights: '#fff6eb',
-  shadows: '#141e36',
-});
-grade.update();
 
 // Состояние заказа, фасовок и выбранного режима фото на карточке
 const selectedItems = new Map([['Голубика Blue Berry (крупный калибр)', '1 уп. / проба']]);
@@ -416,7 +397,7 @@ function renderShowcase(filter = 'all') {
             data-open-lightbox="${item.id}"
             aria-label="Открыть фото крупно: ${item.title}"
           >
-            <img src="${mainSrc}" alt="${item.alt}" loading="lazy" />
+            <img src="${mainSrc}" alt="${item.alt}" decoding="async" />
             <span class="photo-tag caption-3">${item.tag}</span>
             <span class="photo-zoom-hint" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -432,7 +413,7 @@ function renderShowcase(filter = 'all') {
             data-switch-view="${item.id}"
             title="Переключить вид: 3D-рендер или живое фото ящика"
           >
-            <img class="view-switch-thumb" src="${altThumbSrc}" alt="" aria-hidden="true" />
+            <img class="view-switch-thumb" src="${altThumbSrc}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
             <span>${switchLabel}</span>
           </button>
         </div>
@@ -485,7 +466,6 @@ function renderShowcase(filter = 'all') {
     .join('');
 
   bindCardTilt();
-  grade.measure();
 }
 
 function bindCardTilt() {

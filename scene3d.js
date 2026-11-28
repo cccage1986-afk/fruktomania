@@ -10,7 +10,7 @@ export const FLAVORS = {
     origin: 'Отборный экспорт · Сладкая крупная ягода',
     pack: 'Перфорированные контейнеры с сизым налётом',
     taste: 'Десертная сладость с лёгкой ягодной свежестью',
-    renderUrl: './assets/renders/render-blueberry.png',
+    renderUrl: './assets/renders/render-blueberry.webp',
     bg: '#081c42',
     keyColor: '#56ccff',
     rimColor: '#29b6ff',
@@ -25,7 +25,7 @@ export const FLAVORS = {
     origin: 'Крупный калибр · Индивидуальная сота',
     pack: 'Ячеистые лотки с мягкой защитной прокладкой',
     taste: 'Медовый аромат садовой ягоды без водянистости',
-    renderUrl: './assets/renders/render-strawberry.png',
+    renderUrl: './assets/renders/render-strawberry.webp',
     bg: '#440919',
     keyColor: '#ff7b93',
     rimColor: '#ff3b5c',
@@ -40,7 +40,7 @@ export const FLAVORS = {
     origin: 'Премиальный сорт · Тонкая перегородка',
     pack: 'Чёрная защитная сетка и фирменная лента',
     taste: 'Глубокий рубиновый сок, насыщенная терпкая сладость',
-    renderUrl: './assets/renders/render-pomegranate.png',
+    renderUrl: './assets/renders/render-pomegranate.webp',
     bg: '#320612',
     keyColor: '#ff667d',
     rimColor: '#ff2a4b',
@@ -55,7 +55,7 @@ export const FLAVORS = {
     origin: 'Провинция Юньнань · Лотки по 125 г',
     pack: 'Прозрачные вентилируемые лотки по 125 г в коробе',
     taste: 'Нежная тающая текстура с ярким лесным ароматом',
-    renderUrl: './assets/renders/render-raspberry.png',
+    renderUrl: './assets/renders/render-raspberry.webp',
     bg: '#3b092d',
     keyColor: '#ff70b8',
     rimColor: '#ff2e93',
@@ -70,7 +70,7 @@ export const FLAVORS = {
     origin: 'Сорт Sweet Sapphire · Без косточек',
     pack: 'Охлаждённый термобокс с защитным пакетом',
     taste: 'Хрустящая плотная мякоть с насыщенной медовой сладостью',
-    renderUrl: './assets/renders/render-sapphire-grape.png',
+    renderUrl: './assets/renders/render-sapphire-grape.webp',
     bg: '#160a38',
     keyColor: '#a78bfa',
     rimColor: '#8b5cf6',
@@ -85,7 +85,7 @@ export const FLAVORS = {
     origin: 'Отборный сладкий цитрус · Без косточек',
     pack: 'Подарочные термобоксы и защитные сетки с листом',
     taste: 'Тонкая ароматная кожура и медовые сочные дольки',
-    renderUrl: './assets/renders/render-mandarin.png',
+    renderUrl: './assets/renders/render-mandarin.webp',
     bg: '#421b03',
     keyColor: '#ffb347',
     rimColor: '#ff8800',
@@ -100,7 +100,7 @@ export const FLAVORS = {
     origin: 'Живой лист · Тонкая эфирная кожура',
     pack: 'Плотные вентилируемые пакеты в термобоксе',
     taste: 'Яркая цитрусовая кислинка и насыщенный аромат для напитков и кухни',
-    renderUrl: './assets/renders/render-lime.png',
+    renderUrl: './assets/renders/render-lime.webp',
     bg: '#072e18',
     keyColor: '#86efac',
     rimColor: '#4ade80',
@@ -115,7 +115,7 @@ export const FLAVORS = {
     origin: 'Крупный калибр · Индивидуальная мягкая сетка',
     pack: 'Каждый плод в мягком защитном коконе-сетке',
     taste: 'Кремовая медовая мякоть без волокон с тонкой косточкой',
-    renderUrl: './assets/renders/render-mango.png',
+    renderUrl: './assets/renders/render-mango.webp',
     bg: '#3b2104',
     keyColor: '#fde68a',
     rimColor: '#fbbf24',
@@ -171,20 +171,25 @@ function buildPhotorealHero(flavorCfg, textureLoader, skinNormal, skinRough) {
     emissiveIntensity: 0.22,
   });
 
-  textureLoader.load(
-    flavorCfg.renderUrl,
-    (tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 8;
-      frontMat.map = tex;
-      frontMat.emissiveMap = tex;
-      frontMat.needsUpdate = true;
-    },
-    undefined,
-    () => {
-      frontMat.color.set(flavorCfg.rimColor);
-    },
-  );
+  let texLoaded = false;
+  group.userData.loadTex = () => {
+    if (texLoaded) return;
+    texLoaded = true;
+    textureLoader.load(
+      flavorCfg.renderUrl,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        frontMat.map = tex;
+        frontMat.emissiveMap = tex;
+        frontMat.needsUpdate = true;
+      },
+      undefined,
+      () => {
+        frontMat.color.set(flavorCfg.rimColor);
+      },
+    );
+  };
 
   const frontLens = new THREE.Mesh(frontGeo, frontMat);
   frontLens.position.z = -1.16;
@@ -344,6 +349,15 @@ export function initFruitStage(canvas) {
     worldRoot.add(grp);
     models[id] = grp;
   });
+  models.blueberry.userData.loadTex?.();
+  // Остальные лёгкие WebP-текстуры догружаем мягко после первого кадра, не мешая витрине
+  setTimeout(() => {
+    Object.keys(models).forEach((id, i) => {
+      if (id !== 'blueberry') {
+        setTimeout(() => models[id].userData.loadTex?.(), i * 180);
+      }
+    });
+  }, 1400);
 
   // Система 36 стеклянных 3D-капель воды (отсылка к брызгам на визитке)
   const dropGroup = new THREE.Group();
@@ -472,6 +486,7 @@ export function initFruitStage(canvas) {
       return;
     }
 
+    models[flavorId]?.userData.loadTex?.();
     const prevId = currentFlavor;
     currentFlavor = flavorId;
     const f = FLAVORS[flavorId];
