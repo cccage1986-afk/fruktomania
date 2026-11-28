@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ru" data-flavor="blueberry">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Фруктомания — Отборные фрукты и ягоды в Благовещенске</title>
+  <meta
+    name="description"
+    content="Имиджевая витрина свежего завоза «Фруктомания» в Благовещенске: отборная голубика Blue Berry, клубника Хуаюй в сотах, малина Driscoll’s, чёрная смородина, гранат Hermes, мандарины, свежий лайм на ветке и манго Jin Huang."
+  />
+  <meta property="og:title" content="Фруктомания — Свежие отборные фрукты и ягоды" />
+  <meta property="og:description" content="Прямой завоз премиальных ягод, гранатов Hermes, лайма и цитрусов в Благовещенск. Заказ за пару кликов." />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='22' fill='%2329b6ff'/%3E%3Ccircle cx='32' cy='34' r='14' fill='%23081c42'/%3E%3Cpath d='M32 8c6 0 10 4 10 8-6 0-10-4-10-8z' fill='%234ade80'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./kit/reel.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main-content">Перейти к витрине</a>
+
+  <!-- Постоянная 3D WebGL-сцена -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="webgl-fallback" aria-hidden="true"></div>
+
+  <!-- Плавающая стеклянная навигация с фирменным логотипом с визитки -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a class="brand-mark" href="#arrival" aria-label="Фруктомания — на главную">
+        <img
+          class="brand-logo-svg"
+          src="./assets/logo-fruktomania.svg"
+          alt="Логотип Фруктомания"
+          width="112"
+          height="40"
+        />
+        <span class="brand-text">
+          <span class="brand-city caption-5">Благовещенск · Прямой завоз</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="title-4" href="#arrival" aria-current="true">Старт</a></li>
+        <li><a class="title-4" href="#anatomy">3D разбор</a></li>
+        <li><a class="title-4" href="#showcase">Живой завоз</a></li>
+        <li><a class="title-4" href="#workflow">Как заказать</a></li>
+        <li><a class="title-4" href="#order">Контакты</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="nav-phone mono body-5" href="tel:+79248430102">+7 (924) 843-01-02</a>
+        <a class="btn btn-primary button-sm nav-cart-pill" href="#order">
+          <span>Заявка</span>
+          <span class="cart-badge mono" id="nav-cart-count">1</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Открыть меню навигации"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Полноэкранное мобильное меню -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <a class="heading-3" href="#arrival">Старт и 3D вкусы</a>
+    <a class="heading-3" href="#anatomy">3D разбор сортов</a>
+    <a class="heading-3" href="#showcase">Живой завоз (9 позиций)</a>
+    <a class="heading-3" href="#workflow">Преимущества и вопросы</a>
+    <a class="heading-3" href="#order">Сформировать заявку</a>
+  </div>
+
+  <!-- Интерактивный нижний док «Сочный 3D-хамелеон» -->
+  <div class="chameleon-dock-wrap" id="chameleon-dock-wrap">
+    <div class="chameleon-dock" role="toolbar" aria-label="Переключатель 3D вкусов">
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="blueberry" aria-pressed="true">
+        <span class="flavor-dot" style="background: #29b6ff"></span>
+        <span>Голубика</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="strawberry" aria-pressed="false">
+        <span class="flavor-dot" style="background: #ff3b5c"></span>
+        <span>Клубника</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="pomegranate" aria-pressed="false">
+        <span class="flavor-dot" style="background: #ff2a4b"></span>
+        <span>Гранат Hermes</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="raspberry" aria-pressed="false">
+        <span class="flavor-dot" style="background: #ff2e93"></span>
+        <span>Малина</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="grape" aria-pressed="false">
+        <span class="flavor-dot" style="background: #a78bfa"></span>
+        <span>Виноград</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="citrus" aria-pressed="false">
+        <span class="flavor-dot" style="background: #ff8800"></span>
+        <span>Мандарин</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="lime" aria-pressed="false">
+        <span class="flavor-dot" style="background: #4ade80"></span>
+        <span>Лайм</span>
+      </button>
+      <button type="button" class="flavor-chip button-sm" data-flavor-select="mango" aria-pressed="false">
+        <span class="flavor-dot" style="background: #fbbf24"></span>
+        <span>Манго</span>
+      </button>
+      <button type="button" class="splash-btn button-sm" id="splash-trigger" title="Запустить всплеск 3D брызг">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 6 9.5 6 14.5a6 6 0 0 0 12 0C18 9.5 12 2.5 12 2.5z"></path>
+        </svg>
+        <span>Всплеск</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- СЦЕНА 1: Hero -->
+    <section id="arrival" class="scene-arrival" data-scene="arrival" data-still="0.5">
+      <div class="frame">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker arrival-anim caption-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2l2.4 5.2 5.6.8-4 4 .9 5.6-4.9-2.7-4.9 2.7.9-5.6-4-4 5.6-.8z"></path>
+              </svg>
+              <span>Отборный импорт · Благовещенск</span>
+            </div>
+
+            <h1 class="heading-1 hero-gradient-text arrival-anim">
+              Отборные фрукты и ягоды<br />с первого рейса прямо к столу
+            </h1>
+
+            <p class="body-2 hero-sub arrival-anim">
+              Клубника в индивидуальных сотах, малина Driscoll’s из Юньнани, чёрная смородина,
+              королевский гранат Hermes, свежий лайм и крупная голубика Blue Berry для подарков и ценителей вкуса.
+            </p>
+
+            <div class="hero-cta-row arrival-anim">
+              <a class="btn btn-primary button-lg" href="#order">Собрать заказ из свежего завоза</a>
+              <a class="btn btn-ghost button-md" href="#showcase">Смотреть реальные фото коробок</a>
+            </div>
+
+            <div class="hero-proof arrival-anim caption-2">
+              <span class="hero-proof-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                Фото вашей коробки до отправки
+              </span>
+              <span class="hero-proof-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                Заводская защитная упаковка ягод
+              </span>
+              <span class="hero-proof-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                Розница, боксы и мелкий опт
+              </span>
+            </div>
+          </div>
+
+          <aside class="hero-flavor-readout arrival-anim" aria-label="Активный 3D сорт">
+            <span class="accent-pill caption-3 mono">3D хамелеон активен</span>
+            <h2 class="title-2" id="hero-flavor-name">Голубика Blue Berry</h2>
+            <p class="caption-2" id="hero-flavor-origin">Отборный экспорт · Сладкая крупная ягода</p>
+            <p class="caption-4" id="hero-flavor-pack" style="color: var(--ink-dim)">
+              Перфорированные контейнеры с сизым налётом
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 2: Mandatory Tagline Reveal + Одометры -->
+    <section id="manifesto" class="scene-manifesto" data-scene="manifesto" data-cut data-still="0.65">
+      <div class="frame">
+        <div class="container manifesto-wrap">
+          <div class="tagline-reveal">
+            <h2 class="heading-2" id="tagline-reveal">
+              Мы привозим не просто фрукты с базы. Каждая ягода уложена в отдельную ячейку, каждый гранат одет в защитную сетку, а вкус проверяется лично перед открытием коробки.
+            </h2>
+          </div>
+
+          <div class="stats-stack">
+            <div class="stat-card">
+              <div class="heading-3 stat-value mono" style="display:flex;align-items:baseline;gap:8px;">
+                <span id="odo-positions">9</span>
+              </div>
+              <div class="title-3">Флагманских позиций</div>
+              <p class="body-6" style="color: var(--ink-muted)">в актуальном утреннем завозе без пересорта</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="heading-3 stat-value mono" style="display:flex;align-items:baseline;gap:8px;">
+                <span id="odo-weight">125</span><span class="title-2">г</span>
+              </div>
+              <div class="title-3">Формат лотков Driscoll’s</div>
+              <p class="body-6" style="color: var(--ink-muted)">оригинальная вентилируемая тара из Юньнани</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="heading-3 stat-value mono" style="display:flex;align-items:baseline;gap:8px;">
+                <span id="odo-control">100</span><span class="title-2">%</span>
+              </div>
+              <div class="title-3">Живой контроль партии</div>
+              <p class="body-6" style="color: var(--ink-muted)">отправляем реальное фото и видео перед доставкой</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 3: Интерактивный 3D-разбор 5 главных хитов -->
+    <section id="anatomy" class="scene-anatomy" data-scene="anatomy" data-still="0.55">
+      <div class="frame">
+        <div class="container anatomy-layout">
+          <article class="anatomy-card" aria-live="polite">
+            <div class="anatomy-tabs" role="tablist" aria-label="Сорта для 3D осмотра">
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="blueberry" aria-selected="true">Голубика</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="strawberry" aria-selected="false">Клубника</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="pomegranate" aria-selected="false">Гранат Hermes</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="raspberry" aria-selected="false">Малина Driscoll’s</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="grape" aria-selected="false">Виноград Сапфир</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="citrus" aria-selected="false">Мандарин</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="lime" aria-selected="false">Лайм</button>
+              <button type="button" class="anatomy-tab caption-3" role="tab" data-flavor-select="mango" aria-selected="false">Манго Jin Huang</button>
+            </div>
+
+            <div>
+              <h2 class="heading-4" id="anatomy-title">Голубика Blue Berry</h2>
+              <p class="body-5" id="anatomy-origin" style="color: var(--accent-2); margin-top: 4px;">
+                Отборный экспорт · Сладкая крупная ягода
+              </p>
+            </div>
+
+            <div class="anatomy-specs">
+              <div class="spec-box">
+                <span class="spec-label caption-4">Упаковка</span>
+                <span class="body-5" id="anatomy-pack">Перфорированные контейнеры с сизым налётом</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label caption-4">Вкус и текстура</span>
+                <span class="body-5" id="anatomy-taste">Десертная сладость с лёгкой ягодной свежестью</span>
+              </div>
+            </div>
+
+            <div class="meter-list">
+              <div class="meter-row">
+                <span class="caption-3">Сладость</span>
+                <div class="meter-track"><div class="meter-fill" id="meter-sweet" style="transform: scaleX(0.88)"></div></div>
+                <span class="mono caption-3" id="meter-sweet-val">88%</span>
+              </div>
+              <div class="meter-row">
+                <span class="caption-3">Сочность</span>
+                <div class="meter-track"><div class="meter-fill" id="meter-juicy" style="transform: scaleX(0.84)"></div></div>
+                <span class="mono caption-3" id="meter-juicy-val">84%</span>
+              </div>
+              <div class="meter-row">
+                <span class="caption-3">Плотность</span>
+                <div class="meter-track"><div class="meter-fill" id="meter-crunch" style="transform: scaleX(0.92)"></div></div>
+                <span class="mono caption-3" id="meter-crunch-val">92%</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary button-md"
+              id="anatomy-add-btn"
+              data-item-name="Голубика Blue Berry"
+            >
+              Добавить этот сорт в заявку
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 4: Живой завоз сегодня (Студийный 3D-вид + Реальные фото) -->
+    <section id="showcase" data-scene="showcase" data-flow>
+      <div class="frame">
+        <div class="container">
+          <div class="section-header reveal-block">
+            <div class="section-header-copy">
+              <span class="caption-3 mono" style="color: var(--accent)">Студийная подача и реальные ящики</span>
+              <h2 class="heading-2">Витрина свежего завоза</h2>
+              <p class="body-3">
+                Переключайте вид прямо на карточке между фотореалистичным макро-рендером и живым фото ящика из утреннего завоза.
+              </p>
+            </div>
+            <a class="btn btn-ghost button-md" href="#order">Перейти к оформлению заявки</a>
+          </div>
+
+          <div class="filter-bar reveal-block" role="group" aria-label="Фильтр позиций витрины">
+            <button type="button" class="filter-pill button-sm" data-filter="all" aria-pressed="true">Все позиции (9)</button>
+            <button type="button" class="filter-pill button-sm" data-filter="berries" aria-pressed="false">Ягоды, смородина и виноград</button>
+            <button type="button" class="filter-pill button-sm" data-filter="exotic" aria-pressed="false">Гранат, Лайм и Манго</button>
+          </div>
+
+          <div class="showcase-grid reveal-block" id="showcase-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 5: Преимущества, 3 шага заказа и FAQ -->
+    <section id="workflow" data-scene="workflow" data-flow>
+      <div class="frame">
+        <div class="container">
+          <div class="section-header reveal-block">
+            <div class="section-header-copy">
+              <span class="caption-3 mono" style="color: var(--accent)">Стандарт качества</span>
+              <h2 class="heading-2">Почему заказывают в «Фруктомании»</h2>
+              <p class="body-3">
+                Бережная логистика и ручной отбор каждой коробки для семейного стола, подарков и заведений города.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefits-grid reveal-block">
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"></path>
+                </svg>
+              </div>
+              <h3 class="title-2">Заводская защита плодов</h3>
+              <p class="body-6">Клубника в индивидуальных сотах, манго в пено-сетках и гранаты Hermes в чёрной оплётке.</p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 3"></path>
+                </svg>
+              </div>
+              <h3 class="title-2">Свежий рейс без залежи</h3>
+              <p class="body-6">Короткое плечо поставки напрямую в Благовещенск с контролем температуры.</p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="title-2">Честный фотоконтроль</h3>
+              <p class="body-6">Перед доставкой или самовывозом отправляем фото именно вашего открытого ящика.</p>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+              </div>
+              <h3 class="title-2">От бокса до опта</h3>
+              <p class="body-6">Собираем подарочные наборы, отпускаем лотки в розницу и комплектуем заказы для кондитерских.</p>
+            </article>
+          </div>
+
+          <div class="section-header reveal-block">
+            <div class="section-header-copy">
+              <h2 class="heading-3">Как оформить за три шага</h2>
+            </div>
+          </div>
+
+          <div class="steps-grid reveal-block">
+            <article class="step-card">
+              <span class="step-num heading-4 mono">01</span>
+              <h3 class="title-1">Отметьте нужные сорта</h3>
+              <p class="body-5">Выберите хиты и фасовку в витрине или в списке ниже — система соберёт готовый перечень.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num heading-4 mono">02</span>
+              <h3 class="title-1">Отправьте заявку в WhatsApp</h3>
+              <p class="body-5">В одном сообщении на +7 (924) 843-01-02 подтвердим вес, актуальную цену дня и приложим фото.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num heading-4 mono">03</span>
+              <h3 class="title-1">Заберите или примите доставку</h3>
+              <p class="body-5">Быстрая передача заказа по Благовещенску в день обращения без долгого ожидания.</p>
+            </article>
+          </div>
+
+          <div class="section-header reveal-block">
+            <div class="section-header-copy">
+              <h2 class="heading-3">Частые вопросы</h2>
+            </div>
+          </div>
+
+          <div class="faq-list reveal-block">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-1">
+                <span>Откуда привозятся ягоды и фрукты?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-1" hidden>
+                Работаем с проверенными экспортными поставщиками: малина Driscoll’s из провинции Юньнань, отборная клубника Хуаюй, крупная чёрная смородина, гранаты Hermes Pomegranate, свежий лайм, мандарины и манго Jin Huang.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-2">
+                <span>Можно ли купить одну коробку или подарочный микс?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-2" hidden>
+                Да, собираем заказы как от одного оригинального лотка или ящика, так и в виде праздничного ассорти под ваш бюджет.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-3">
+                <span>Почему цены уточняются под конкретный завоз?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-3" hidden>
+                Каждая партия живого импорта имеет свой калибр, вес короба и сезонный курс. Мы называем точную стоимость текущей партии в WhatsApp или по телефону сразу после вашей заявки.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-4">
+                <span>Работаете ли с кафе, кофейнями и кондитерами?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-4" hidden>
+                Да, регулярно комплектуем мелкий и средний опт для тортов, десертов и напитков — малина Driscoll’s 125 г, голубика, клубника, чёрная смородина и свежий лайм на ветке отлично подходят для бара и декора.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-5">
+                <span>Как убедиться, что ягоды приедут целыми?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-5" hidden>
+                Крупная клубника уложена в индивидуальные ячейки с мягкой подложкой, гранаты защищены сеткой, а перед выдачей мы присылаем реальное фото вашей упаковки.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false" aria-controls="faq-p-6">
+                <span>Как быстро связаться напрямую?</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+              <div class="faq-panel body-6" id="faq-p-6" hidden>
+                Звоните или пишите в WhatsApp на номер +7 (924) 843-01-02 либо на почту fruktomania_blg@mail.ru.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 6: Конструктор заявки и Контакты -->
+    <section id="order" class="scene-order" data-scene="order" data-still="0.6">
+      <div class="frame">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="caption-3 mono" style="color: var(--accent)">Прямой заказ без посредников</span>
+              <h2 class="heading-2">Соберите заявку за 30 секунд</h2>
+              <p class="body-3">
+                Отметьте интересующие сорта, оставьте имя и отправьте готовый список менеджеру «Фруктомании» в WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div class="order-grid">
+            <form class="order-form-card" id="order-form" novalidate>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                <h3 class="title-1">Позиции текущего завоза</h3>
+                <span class="caption-3 mono" id="order-preview" style="color: var(--accent-2)">Выбрано позиций: 1</span>
+              </div>
+
+              <div class="check-grid">
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Голубика Blue Berry (крупный калибр)" checked />
+                  <span>Голубика Blue Berry</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Клубника Хуаюй в индивидуальных сотах" />
+                  <span>Клубника Хуаюй</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Малина Driscoll’s (оригинальные лотки 125 г)" />
+                  <span>Малина Driscoll’s 125 г</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Королевский гранат Hermes Pomegranate" />
+                  <span>Гранат Hermes</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Медовые мандарины в сетках и боксах" />
+                  <span>Медовые мандарины</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Свежий лайм на ветке" />
+                  <span>Свежий лайм на ветке</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Королевское манго Jin Huang" />
+                  <span>Манго Jin Huang</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Отборная крупная чёрная смородина" />
+                  <span>Чёрная смородина</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Виноград Чёрный сапфир (Дамские пальчики)" />
+                  <span>Виноград Чёрный сапфир</span>
+                </label>
+                <label class="check-tile body-5">
+                  <input type="checkbox" name="order-fruit" value="Подарочный фруктовый бокс ассорти" />
+                  <span>Подарочный бокс</span>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label class="caption-3" for="client-name">Ваше имя *</label>
+                  <input id="client-name" type="text" placeholder="Например, Алексей" autocomplete="name" required />
+                  <span class="field-error caption-4" id="client-name-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label class="caption-3" for="order-format">Формат заказа</label>
+                  <select id="order-format">
+                    <option value="Для себя / В подарок">Для себя / В подарок</option>
+                    <option value="Для кафе / Кондитера">Для кафе / Кондитера</option>
+                    <option value="Мелкий или средний опт">Мелкий или средний опт</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="caption-3" for="order-comment">Пожелания по весу или времени доставки</label>
+                <textarea id="order-comment" placeholder="Укажите желаемый вес, адрес по Благовещенску или запрос на фото сегодня"></textarea>
+              </div>
+
+              <div class="order-submit-row">
+                <button type="submit" class="btn btn-primary button-md">Отправить заявку в WhatsApp</button>
+                <button type="button" class="btn btn-ghost button-md" id="copy-order-btn">Скопировать текст заявки</button>
+              </div>
+
+              <div class="order-status body-5" id="order-status" hidden role="status"></div>
+            </form>
+
+            <aside class="contact-card">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);">
+                <img src="./assets/logo-fruktomania.svg" alt="Логотип Фруктомания" style="height:68px;width:auto;" />
+                <h3 class="title-1">Прямые контакты «Фруктомании»</h3>
+                <p class="caption-2" style="color: var(--ink-muted)">
+                  Прямые поставки в Благовещенске · Ежедневный фотоотчёт свежего завоза перед отправкой
+                </p>
+              </div>
+
+              <div class="contact-links">
+                <a class="contact-link-item mono body-5" href="tel:+79248430102">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>+7 (924) 843-01-02</span>
+                </a>
+
+                <a class="contact-link-item mono body-5" href="mailto:fruktomania_blg@mail.ru">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M22 7l-10 7L2 7"></path>
+                  </svg>
+                  <span>fruktomania_blg@mail.ru</span>
+                </a>
+
+                <a
+                  class="contact-link-item body-5"
+                  href="https://wa.me/79248430102"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Написать в WhatsApp (живые фото завоза)</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="caption-2" style="color: var(--ink-muted)">
+        © 2026 «Фруктомания», Благовещенск · Отборные фрукты и ягоды
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn caption-2" id="open-privacy">Политика конфиденциальности</button>
+        <a class="footer-link-btn caption-2" href="#arrival" style="text-decoration:none;">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Лайтбокс для просмотра фотографий -->
+  <dialog class="modal" id="photo-lightbox" aria-labelledby="lightbox-title">
+    <div class="modal-head">
+      <h3 class="title-1" id="lightbox-title">Фото товара</h3>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть просмотр фото">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <p class="lightbox-caption body-5" id="lightbox-caption"></p>
+    <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 12px;">
+      <button type="button" class="btn btn-ghost button-sm" data-close-dialog>Закрыть</button>
+      <button type="button" class="btn btn-primary button-sm" id="lightbox-add-btn">Добавить в заявку</button>
+    </div>
+  </dialog>
+
+  <!-- Модальное окно политики конфиденциальности -->
+  <dialog class="modal" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="modal-head">
+      <h3 class="title-1" id="privacy-title">Политика конфиденциальности</h3>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <p class="body-5" style="color: var(--ink-muted)">
+      Настоящий сайт-витрина «Фруктомания» (Благовещенск) не хранит ваши персональные данные на сторонних серверах и не использует скрытые трекеры. Имя и список выбранных позиций передаются только при вашем явном нажатии кнопки отправки сообщения в мессенджер WhatsApp на номер +7 (924) 843-01-02 или на почту fruktomania_blg@mail.ru.
+    </p>
+  </dialog>
+
+  <div class="toast body-5" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

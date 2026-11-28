@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 156" fill="none">
+  <defs>
+    <radialGradient id="berryGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5cc8ff"/>
+      <stop offset="45%" stop-color="#1e6be8"/>
+      <stop offset="100%" stop-color="#0b2870"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ef270"/>
+      <stop offset="55%" stop-color="#28b84b"/>
+      <stop offset="100%" stop-color="#116629"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9fe8ff"/>
+      <stop offset="48%" stop-color="#2bb8ff"/>
+      <stop offset="100%" stop-color="#0e76d9"/>
+    </linearGradient>
+    <linearGradient id="splashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b4f0ff"/>
+      <stop offset="100%" stop-color="#29b6ff"/>
+    </linearGradient>
+    <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#04122e" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Брызги воды как на визитке -->
+  <g fill="url(#splashGrad)" stroke="#0e4a96" stroke-width="1.5" opacity="0.95">
+    <path d="M44 52c-10-12-22-18-32-16 6 10 15 20 28 24 4 1 7-4 4-8z"/>
+    <path d="M28 78c-12-2-22 3-26 11 10 1 21-1 28-6 3-2 2-5-2-5z"/>
+    <path d="M36 102c-10 4-16 14-16 24 10-3 18-11 21-19 1-4-2-6-5-5z"/>
+    <path d="M376 52c10-12 22-18 32-16-6 10-15 20-28 24-4 1-7-4-4-8z"/>
+    <path d="M392 78c12-2 22 3 26 11-10 1-21-1-28-6-3-2-2-5 2-5z"/>
+    <path d="M384 102c10 4 16 14 16 24-10-3-18-11-21-19-1-4 2-6 5-5z"/>
+    <circle cx="88" cy="24" r="4"/>
+    <circle cx="332" cy="24" r="4"/>
+  </g>
+
+  <!-- Листья слева и справа -->
+  <g stroke="#0e4f20" stroke-width="2">
+    <path d="M138 64c-28-6-48-24-54-44 22-4 44 8 56 30" fill="url(#leafGrad)"/>
+    <path d="M95 27c14 9 27 21 38 33" stroke="#bdf7a8" stroke-width="1.5"/>
+    <path d="M126 68c-26 6-46-2-58-16 18-10 40-7 57 7" fill="url(#leafGrad)"/>
+    <path d="M282 64c28-6 48-24 54-44-22-4-44 8-56 30" fill="url(#leafGrad)"/>
+    <path d="M325 27c-14 9-27 21-38 33" stroke="#bdf7a8" stroke-width="1.5"/>
+    <path d="M294 68c26 6 46-2 58-16-18-10-40-7-57 7" fill="url(#leafGrad)"/>
+  </g>
+
+  <!-- Гроздь голубики вверху -->
+  <g filter="url(#logoShadow)">
+    <!-- Задние ягоды -->
+    <circle cx="174" cy="38" r="24" fill="url(#berryGrad)" stroke="#081e52" stroke-width="2.5"/>
+    <path d="M167 21l4 5 5-4 3 5 6-2-4 6-10 1z" fill="#0d2a6b"/>
+    <ellipse cx="165" cy="30" rx="5" ry="3" transform="rotate(-25 165 30)" fill="#b3e8ff" opacity="0.75"/>
+
+    <circle cx="246" cy="38" r="24" fill="url(#berryGrad)" stroke="#081e52" stroke-width="2.5"/>
+    <path d="M239 21l4 5 5-4 3 5 6-2-4 6-10 1z" fill="#0d2a6b"/>
+    <ellipse cx="237" cy="30" rx="5" ry="3" transform="rotate(-25 237 30)" fill="#b3e8ff" opacity="0.75"/>
+
+    <!-- Передние крупные ягоды -->
+    <circle cx="144" cy="58" r="21" fill="url(#berryGrad)" stroke="#081e52" stroke-width="2.5"/>
+    <path d="M138 43l3 4 4-3 3 4 5-1-4 5-8 1z" fill="#0d2a6b"/>
+    <ellipse cx="136" cy="51" rx="4.5" ry="2.5" transform="rotate(-25 136 51)" fill="#c9f0ff" opacity="0.8"/>
+
+    <circle cx="276" cy="58" r="21" fill="url(#berryGrad)" stroke="#081e52" stroke-width="2.5"/>
+    <path d="M270 43l3 4 4-3 3 4 5-1-4 5-8 1z" fill="#0d2a6b"/>
+    <ellipse cx="268" cy="51" rx="4.5" ry="2.5" transform="rotate(-25 268 51)" fill="#c9f0ff" opacity="0.8"/>
+
+    <circle cx="210" cy="48" r="27" fill="url(#berryGrad)" stroke="#081e52" stroke-width="2.5"/>
+    <path d="M202 27l5 6 6-5 3 6 7-3-4 7-13 1z" fill="#0d2a6b"/>
+    <ellipse cx="198" cy="38" rx="6" ry="3.5" transform="rotate(-25 198 38)" fill="#d6f4ff" opacity="0.85"/>
+    <circle cx="222" cy="55" r="2" fill="#99e2ff" opacity="0.75"/>
+    <circle cx="204" cy="60" r="1.5" fill="#99e2ff" opacity="0.65"/>
+  </g>
+
+  <!-- Объёмная волна под надписью -->
+  <path d="M118 134c48-13 128-14 188-2-44 6-126 10-188 2z" fill="url(#splashGrad)" stroke="#0a3375" stroke-width="2" filter="url(#logoShadow)"/>
+
+  <!-- Надпись ФРУКТОМАНИЯ с тёмно-синим контуром как на визитке -->
+  <g filter="url(#logoShadow)">
+    <text
+      x="210"
+      y="112"
+      text-anchor="middle"
+      font-family="Manrope, Arial, sans-serif"
+      font-weight="800"
+      font-size="44"
+      letter-spacing="-0.5"
+      fill="url(#textGrad)"
+      stroke="#092966"
+      stroke-width="7"
+      paint-order="stroke fill"
+      stroke-linejoin="round"
+    >Фруктомания</text>
+    <text
+      x="210"
+      y="112"
+      text-anchor="middle"
+      font-family="Manrope, Arial, sans-serif"
+      font-weight="800"
+      font-size="44"
+      letter-spacing="-0.5"
+      fill="url(#textGrad)"
+    >Фруктомания</text>
+  </g>
+</svg>
